@@ -20,33 +20,535 @@
     <meta name="twitter:description" content="Marta Paździur — psychoterapia i psychodietetyka online dla pacjentów z całej Polski." />
     <meta name="twitter:image" content="https://psychoterapia.pazdziur.pl/logo-social.jpg" />
     <title>Marta Paździur — Psychoterapia i Psychodietetyka Online</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              accentPink: "#c026d3",
-              accentTeal: "#0d9488"
-            }
-          }
-        }
-      };
-    </script>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet" />
     <style>
+      :root {
+        --ink: #152028;
+        --ink-soft: #3a474f;
+        --paper: #d5dfdc;
+        --paper-2: #c5d1cd;
+        --leaf: #1f7f7c;
+        --leaf-deep: #176663;
+        --gold: #b8922f;
+        --line: rgba(28, 36, 48, 0.14);
+        --panel: #e2eae7;
+        --shadow: 0 16px 40px rgba(28, 36, 48, 0.12);
+        --header-offset: 4.25rem;
+        --font-display: "Literata", Georgia, serif;
+        --font-body: "Figtree", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: var(--header-offset);
       }
 
       body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font-body);
+        background:
+          radial-gradient(1000px 520px at 12% -8%, rgba(31, 127, 124, 0.14), transparent 55%),
+          radial-gradient(900px 480px at 100% 0%, rgba(28, 36, 48, 0.05), transparent 50%),
+          var(--paper);
         text-rendering: optimizeLegibility;
+        line-height: 1.6;
       }
 
+      a {
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(12px);
+        background: rgba(213, 223, 220, 0.94);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .site-header-inner,
+      .section-inner,
+      .footer-inner {
+        width: min(1120px, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .site-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4rem;
+        gap: 1rem;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .logo-mark {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background: #2aa8b8;
+        flex-shrink: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border: none;
+        display: block;
+      }
+
+      .logo-mark.logo-mark-lg {
+        width: 9rem;
+        height: 9rem;
+        border-radius: 0.85rem;
+      }
+
+      .nav {
+        display: none;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      .nav a:hover {
+        color: var(--leaf-deep);
+      }
+
+      .menu-toggle {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.55rem 0.9rem;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .mobile-nav {
+        display: none;
+        border-top: 1px solid var(--line);
+        background: #edf2f0;
+      }
+
+      .mobile-nav.open {
+        display: block;
+      }
+
+      .mobile-nav a {
+        display: block;
+        padding: 0.9rem 1rem;
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      .hero {
+        display: grid;
+        padding: 0;
+      }
+
+      .hero-media {
+        position: relative;
+        min-height: 48vh;
+        overflow: hidden;
+        background: #2c3a36;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        min-height: 48vh;
+        object-fit: cover;
+        object-position: center 18%;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 1rem 1.25rem 1.75rem;
+        background: var(--paper);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-copy {
+          animation: fade-up 0.9s ease both;
+        }
+
+        .hero-media img {
+          animation: rise 1.1s ease both;
+        }
+      }
+
+      .hero-kicker {
+        margin: 0 0 0.75rem;
+        color: var(--leaf);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero-name {
+        margin: 0 0 0.85rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 7vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-lead {
+        margin: 0 0 0.85rem;
+        font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+        color: var(--ink-soft);
+        max-width: 28rem;
+      }
+
+      .hero-support {
+        margin: 0 0 1.75rem;
+        max-width: 30rem;
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 3rem;
+        padding: 0.75rem 1.35rem;
+        border-radius: 999px;
+        border: none;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--leaf);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--leaf-deep);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      section {
+        padding: 3.75rem 0;
+      }
+
+      .band {
+        background: var(--paper-2);
+      }
+
+      .section-label {
+        margin: 0 0 0.65rem;
+        color: var(--leaf);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        margin: 0 0 1.25rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .section-intro {
+        margin: 0 0 2rem;
+        max-width: 40rem;
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+      }
+
+      .about-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .prose p {
+        margin: 0 0 1rem;
+        color: var(--ink-soft);
+        max-width: 42rem;
+      }
+
+      .split-list {
+        display: grid;
+        gap: 2.5rem;
+      }
+
+      .topic h3 {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+      }
+
+      .topic p {
+        margin: 0 0 1rem;
+        color: var(--ink-soft);
+      }
+
+      .topic ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .topic li {
+        position: relative;
+        padding: 0.55rem 0 0.55rem 1.1rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      .topic li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.15rem;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: var(--leaf);
+      }
+
+      .services {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .service {
+        display: grid;
+        gap: 0.75rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+      }
+
+      .service ul {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: var(--ink-soft);
+      }
+
+      .contact-panel {
+        display: grid;
+        gap: 1.25rem;
+        padding: 2rem;
+        border-radius: 1.25rem;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+
+      .contact-panel p {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      .quote {
+        margin: 2rem 0 0;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        line-height: 1.45;
+      }
+
+      footer {
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        background: var(--paper-2);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+          opacity: 0;
+          transform: translateY(16px);
+          transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0.4;
+          transform: scale(1.04);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (min-width: 840px) {
+        .menu-toggle {
+          display: none;
+        }
+
+        .nav {
+          display: flex;
+        }
+
+        .hero {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          align-items: stretch;
+          min-height: calc(100vh - var(--header-offset));
+        }
+
+        .hero-media {
+          min-height: 100%;
+          order: 2;
+        }
+
+        .hero-media img {
+          min-height: 100%;
+          position: absolute;
+          inset: 0;
+        }
+
+        .hero-copy {
+          order: 1;
+          justify-content: center;
+          padding: 2rem 1.5rem 2rem 0;
+          width: min(560px, 100%);
+          margin-left: auto;
+          padding-right: 2.5rem;
+        }
+
+        .about-grid {
+          grid-template-columns: 1.2fr 0.8fr;
+          align-items: start;
+          gap: 3rem;
+        }
+
+        .split-list {
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+        }
+
+        .services {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0;
+          border-top: none;
+        }
+
+        .service {
+          padding: 0 1.5rem;
+          border-bottom: none;
+          border-left: 1px solid var(--line);
+        }
+
+        .service:first-child {
+          padding-left: 0;
+          border-left: none;
+        }
+
+        .contact-wrap {
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 2rem;
+          align-items: start;
+        }
+      }
       .fallback-avatar {
-        background: linear-gradient(135deg, #f0abfc, #5eead4);
-        color: #374151;
+        background: linear-gradient(135deg, #9fd0cb, #2aa8b8);
+        color: #152028;
         font-weight: 700;
         letter-spacing: 0.04em;
       }
@@ -75,357 +577,279 @@
       }
     </script>
   </head>
-  <body class="min-h-screen bg-white text-gray-800">
-    <header class="fixed top-0 z-50 w-full bg-white/95 shadow-sm backdrop-blur-sm">
-      <div class="mx-auto flex max-w-7xl items-center py-4 px-4 sm:px-6 lg:px-8">
-        <div class="flex grow items-center justify-start space-x-4 text-sm text-gray-600 sm:space-x-6">
-          <a href="mailto:marta.pazdziur@gmail.com" class="flex items-center gap-2 transition-colors hover:text-accentPink" aria-label="Napisz email">
-            <svg class="h-4 w-4 text-accentPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
-            <span>marta.pazdziur@gmail.com</span>
-          </a>
-          <a href="https://www.instagram.com/pokoj_z_jedzeniem" target="_blank" rel="noopener noreferrer" class="text-gray-600 transition-colors hover:text-accentPink" aria-label="Instagram">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1"></circle></svg>
-          </a>
-        </div>
-
-        <button id="smallLogoButton" class="pointer-events-none absolute left-1/2 hidden h-16 w-16 -translate-x-1/2 -translate-y-1 items-center justify-center overflow-hidden rounded-lg border-2 border-white bg-white opacity-0 shadow-md transition-all duration-500 md:flex" aria-label="Przewiń do góry">
-          <img src="/images/logo.jpg" alt="Logo Marta Paździur - Psychoterapia i Psychodietetyka" class="h-full w-full object-contain" width="1185" height="1200" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-avatar'); this.parentElement.textContent='MP';" />
-        </button>
-
-        <button id="menuToggle" class="ml-auto rounded-md p-2 text-gray-600 transition-colors hover:text-accentPink" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
-          <svg id="menuIcon" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          <svg id="closeIcon" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand-lockup" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <img src="/images/logo.jpg" alt="" width="48" height="48" />
+          </span>
+          <span>Marta Paździur</span>
+        </a>
+        <nav aria-label="Główne">
+          <ul class="nav">
+            <li><a href="#about">O mnie</a></li>
+            <li><a href="#what-is">Czym jest</a></li>
+            <li><a href="#areas">Obszary</a></li>
+            <li><a href="#services">Usługi</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
       </div>
-
-      <nav id="mobileMenu" class="absolute top-full left-0 hidden w-full border-t bg-white shadow-lg">
-        <ul class="mx-auto max-w-7xl space-y-2 px-4 py-4">
-          <li><a href="#about" class="block py-2 text-gray-700 transition-colors hover:text-accentPink">O MNIE</a></li>
-          <li><a href="#what-is" class="block py-2 text-gray-700 transition-colors hover:text-accentPink">CZYM JEST PSYCHOTERAPIA/PSYCHODIETETYKA</a></li>
-          <li><a href="#areas" class="block py-2 text-gray-700 transition-colors hover:text-accentPink">OBSZARY I PROBLEMY, Z KTÓRYMI PRACUJĘ</a></li>
-          <li><a href="#services" class="block py-2 text-gray-700 transition-colors hover:text-accentPink">RODZAJE USŁUG</a></li>
-          <li><a href="#contact" class="block py-2 text-gray-700 transition-colors hover:text-accentPink">KONTAKT</a></li>
-        </ul>
-      </nav>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#about">O mnie</a>
+        <a href="#what-is">Czym jest psychoterapia/psychodietetyka</a>
+        <a href="#areas">Obszary i problemy, z którymi pracuję</a>
+        <a href="#services">Rodzaje usług</a>
+        <a href="#contact">Kontakt</a>
+      </div>
     </header>
 
-    <main>
-      <section id="hero" class="bg-gradient-to-br from-fuchsia-50 to-teal-50 pb-16 pt-24">
-        <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <div class="mb-8">
-            <div class="relative mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-xl border-2 border-gray-100 bg-white shadow-lg md:h-60 md:w-60">
-              <img src="/images/logo.jpg" alt="Logo Marta Paździur - Psychoterapia i Psychodietetyka" class="h-full w-full object-contain" width="1185" height="1200" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-avatar'); this.parentElement.textContent='MARTA';" />
-            </div>
+    <main id="top">
+      <section class="hero" aria-label="Wstęp">
+        <div class="hero-copy">
+          <p class="hero-kicker">Psychoterapia poznawczo-behawioralna · Psychodietetyka</p>
+          <h1 class="hero-name">Marta Paździur</h1>
+          <p class="hero-lead">Profesjonalne wsparcie psychologiczne i psychodietetyczne. Pomogę Ci odzyskać równowagę.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Umów konsultację</a>
+            <a class="btn btn-secondary" href="#about">O mnie</a>
           </div>
-
-          <h1 class="mb-6 text-2xl font-bold text-gray-700 md:text-3xl">PSYCHOTERAPIA POZNAWCZO-BEHAWIORALNA<br />PSYCHODIETETYKA</h1>
-          <p class="mx-auto mb-3 text-lg font-medium text-gray-700">Marta Paździur</p>
-          <p class="mx-auto mb-8 max-w-3xl text-xl text-gray-600">Profesjonalne wsparcie psychologiczne i psychodietetyczne. Pomogę Ci odzyskać równowagę.</p>
-          <a href="#contact" class="inline-block rounded-full bg-gradient-to-r from-fuchsia-600 to-teal-600 px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg">Umów konsultację</a>
+        </div>
+        <div class="hero-media">
+          <img
+            src="/images/profile_picture.JPEG"
+            alt="Marta Paździur - Psychoterapeuta i Psychodietetyk"
+            width="1066"
+            height="1600"
+            fetchpriority="high"
+          />
         </div>
       </section>
 
-      <section id="about" class="bg-white py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-12 text-center">
-            <h2 class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">O MNIE</h2>
-            <div class="mx-auto h-1 w-24 bg-gradient-to-r from-fuchsia-600 to-teal-600"></div>
-          </div>
-
-          <div class="grid items-center gap-12 md:grid-cols-2">
-            <div>
-              <h3 class="mb-6 text-2xl font-semibold text-gray-800">Marta Paździur</h3>
-              <p class="mb-6 leading-relaxed text-gray-600">Jestem magistrem psychologii, psychodietetykiem oraz psychoterapeutą poznawczo-behawioralnym w trakcie certyfikacji. Dodatkowe kursy i szkolenia pozwalają mi wzbogacać mój warsztat pracy o narzędzia i techniki zaczerpnięte z Terapii Schematów, DBT, oraz Mindfulness. Doświadczenie zawodowe zdobywam w takich placówkach jak: Dolnośląskie Centrum Zdrowia Psychicznego, Centrum Profilaktyki i Terapii SALUS w Długołęce, Fundacja Opieka i Troska, Centrum Zdrowia Psychicznego i Psychoterapii Reatrybucja, Centrum Pomocy Psychologicznej we Wrocławiu, Ogólnopolskie Centrum Zaburzeń Odżywiania.</p>
-              <p class="mb-6 leading-relaxed text-gray-600">W swojej pracy kieruję się wytycznymi Kodeksu Etycznego. Pracuję pod stałą superwizją. Wciąż podnoszę swoje kwalifikacje, uczestnicząc w licznych szkoleniach.</p>
-
-              <div class="flex items-center gap-2 text-sm text-gray-600">
-                <svg class="h-4 w-4 text-accentPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
-                <a href="mailto:marta.pazdziur@gmail.com" class="hover:text-accentPink">marta.pazdziur@gmail.com</a>
-              </div>
-            </div>
-
-            <div class="flex justify-center">
-              <div class="flex h-96 w-80 items-center justify-center overflow-hidden rounded-lg bg-gray-100">
-                <img src="/images/profile_picture.JPEG" alt="Marta Paździur - Psychoterapeuta i Psychodietetyk" class="h-full w-full object-cover" width="1066" height="1600" loading="lazy" decoding="async" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-avatar'); this.parentElement.textContent='Marta Paździur';" />
-              </div>
+      <section id="about">
+        <div class="section-inner about-grid reveal">
+          <div>
+            <p class="section-label">O mnie</p>
+            <h2 class="section-title">Marta Paździur</h2>
+            <div class="prose">
+              <p>
+                Jestem magistrem psychologii, psychodietetykiem oraz psychoterapeutą poznawczo-behawioralnym w trakcie
+                certyfikacji. Dodatkowe kursy i szkolenia pozwalają mi wzbogacać mój warsztat pracy o narzędzia i techniki
+                zaczerpnięte z Terapii Schematów, DBT, oraz Mindfulness. Doświadczenie zawodowe zdobywam w takich
+                placówkach jak: Dolnośląskie Centrum Zdrowia Psychicznego, Centrum Profilaktyki i Terapii SALUS w
+                Długołęce, Fundacja Opieka i Troska, Centrum Zdrowia Psychicznego i Psychoterapii Reatrybucja, Centrum
+                Pomocy Psychologicznej we Wrocławiu, Ogólnopolskie Centrum Zaburzeń Odżywiania.
+              </p>
+              <p>
+                W swojej pracy kieruję się wytycznymi Kodeksu Etycznego. Pracuję pod stałą superwizją. Wciąż podnoszę
+                swoje kwalifikacje, uczestnicząc w licznych szkoleniach.
+              </p>
             </div>
           </div>
+          <aside class="contact-panel">
+            <span class="logo-mark logo-mark-lg" aria-hidden="true">
+              <img src="/images/logo.jpg" alt="" width="88" height="88" />
+            </span>
+            <p class="section-label">Kontakt</p>
+            <h3 class="section-title" style="font-size: 1.6rem; margin-bottom: 0.35rem">Napisz do mnie</h3>
+            <p>Najszybszy sposób na kontakt to bezpośredni email. Odpowiem tak szybko, jak to możliwe.</p>
+            <div class="actions" style="margin-top: 0.35rem">
+              <a class="btn btn-primary" href="mailto:marta.pazdziur@gmail.com">marta.pazdziur@gmail.com</a>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section id="what-is" class="bg-gray-50 py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-12 text-center">
-            <h2 class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">CZYM JEST</h2>
-            <div class="mx-auto h-1 w-24 bg-gradient-to-r from-fuchsia-600 to-teal-600"></div>
-          </div>
-
-          <div class="grid gap-8 md:grid-cols-2">
-            <article class="rounded-lg bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-              <div class="mb-6 text-center">
-                <h3 class="mb-4 text-2xl font-semibold text-fuchsia-600">Psychoterapia poznawczo-behawioralna</h3>
-                <div class="group relative mx-auto mb-4 h-48 w-64 cursor-pointer overflow-hidden rounded-lg bg-gray-200">
-                  <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-fuchsia-100 to-fuchsia-200 transition-opacity duration-300 group-hover:opacity-0">
-                    <div class="text-center">
-                      <div class="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-300 text-fuchsia-700">CBT</div>
-                      <p class="font-medium text-fuchsia-700">Psychoterapia</p>
-                    </div>
-                  </div>
-                  <div class="absolute inset-0 flex items-center justify-center bg-white p-4 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <p class="text-sm leading-relaxed text-gray-700">CBT to sprawdzona metoda leczenia zaburzeń nastroju, lękowych, zaburzeń odżywiania, osobowości, i wielu innych problemów.</p>
-                  </div>
-                </div>
-              </div>
-              <p class="leading-relaxed text-gray-600">Terapia CBT (poznawczo-behawioralna), to metoda terapeutyczna, której skuteczność jest poparta licznymi badaniami naukowymi. Koncentruje się na zmianie negatywnych wzorców myślenia i zachowania. Pracujemy nad identyfikacją destrukcyjnych myśli i schematów i zastępowaniem ich zdrowymi przekonaniami, co przekłada się na zmianę samopoczucia.</p>
+      <section id="what-is" class="band">
+        <div class="section-inner reveal">
+          <p class="section-label">Czym jest</p>
+          <h2 class="section-title">Psychoterapia i psychodietetyka</h2>
+          <div class="split-list">
+            <article class="topic">
+              <h3>Psychoterapia poznawczo-behawioralna</h3>
+              <p>
+                Terapia CBT (poznawczo-behawioralna), to metoda terapeutyczna, której skuteczność jest poparta licznymi
+                badaniami naukowymi. Koncentruje się na zmianie negatywnych wzorców myślenia i zachowania. Pracujemy nad
+                identyfikacją destrukcyjnych myśli i schematów i zastępowaniem ich zdrowymi przekonaniami, co przekłada
+                się na zmianę samopoczucia.
+              </p>
             </article>
-
-            <article class="rounded-lg bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-              <div class="mb-6 text-center">
-                <h3 class="mb-4 text-2xl font-semibold text-teal-600">Psychodietetyka</h3>
-                <div class="group relative mx-auto mb-4 h-48 w-64 cursor-pointer overflow-hidden rounded-lg bg-gray-200">
-                  <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-teal-100 to-teal-200 transition-opacity duration-300 group-hover:opacity-0">
-                    <div class="text-center">
-                      <div class="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-teal-300 text-teal-700">ZD</div>
-                      <p class="font-medium text-teal-700">Psychodietetyka</p>
-                    </div>
-                  </div>
-                  <div class="absolute inset-0 flex items-center justify-center bg-white p-4 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <p class="text-sm leading-relaxed text-gray-700">Psychodietetyka to holistyczne podejście łączące psychologię z dietetyką, pomagające w budowaniu zdrowej relacji z jedzeniem i własnym ciałem.</p>
-                  </div>
-                </div>
-              </div>
-              <p class="leading-relaxed text-gray-600">Psychodietetyka łączy wiedzę z zakresu psychologii i dietetyki, pomagając w rozwiązywaniu problemów związanych z jedzeniem, wagą i obrazem własnego ciała. Pracujemy nad budowaniem zdrowej relacji z jedzeniem. Wykorzystanie narzędzi psychodietetycznych pomaga poradzić sobie m.in. z kompulsywnym objadaniem się, lękiem przed przybraniem na wadze, czy zaburzonym obrazem własnego ciała. Pomagają również przeprowadzić skuteczną redukcję masy ciała bez diet, w oparciu o narzędzia psychologiczne.</p>
+            <article class="topic">
+              <h3>Psychodietetyka</h3>
+              <p>
+                Psychodietetyka łączy wiedzę z zakresu psychologii i dietetyki, pomagając w rozwiązywaniu problemów
+                związanych z jedzeniem, wagą i obrazem własnego ciała. Pracujemy nad budowaniem zdrowej relacji z
+                jedzeniem. Wykorzystanie narzędzi psychodietetycznych pomaga poradzić sobie m.in. z kompulsywnym
+                objadaniem się, lękiem przed przybraniem na wadze, czy zaburzonym obrazem własnego ciała. Pomagają
+                również przeprowadzić skuteczną redukcję masy ciała bez diet, w oparciu o narzędzia psychologiczne.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="areas" class="bg-white py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-12 text-center">
-            <h2 class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">OBSZARY I PROBLEMY, Z KTÓRYMI PRACUJĘ</h2>
-            <div class="mx-auto h-1 w-24 bg-gradient-to-r from-fuchsia-600 to-teal-600"></div>
-          </div>
-
-          <div class="mb-12 grid gap-8 md:grid-cols-2">
-            <article class="rounded-lg bg-gradient-to-br from-fuchsia-50 to-fuchsia-100 p-8">
-              <h3 class="mb-6 text-center text-2xl font-semibold text-fuchsia-700">Psychoterapia</h3>
-              <div class="group relative mb-6 h-64 w-full cursor-pointer overflow-hidden rounded-lg bg-gray-200">
-                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-fuchsia-200 to-fuchsia-300 transition-opacity duration-300 group-hover:opacity-0">
-                  <div class="text-center">
-                    <div class="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-fuchsia-400 text-white">CBT</div>
-                    <p class="text-lg font-semibold text-fuchsia-800">Terapia CBT</p>
-                  </div>
-                </div>
-                <div class="absolute inset-0 flex items-center justify-center bg-white p-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <div>
-                    <h4 class="mb-3 text-lg font-semibold text-fuchsia-700">Psychoterapia poznawczo-behawioralna</h4>
-                    <p class="text-sm leading-relaxed text-gray-700">Skuteczna metoda terapeutyczna skupiająca się na identyfikacji i zmianie destrukcyjnych wzorców myślenia oraz zachowań, które wpływają na samopoczucie i funkcjonowanie.</p>
-                  </div>
-                </div>
-              </div>
-              <ul class="space-y-3 text-gray-700">
-                <li>• Zaburzenia lękowe i napady paniki</li>
-                <li>• Depresja i zaburzenia nastroju</li>
-                <li>• Problemy w relacjach interpersonalnych</li>
-                <li>• Zaburzenia odżywiania</li>
-                <li>• Zaburzenia osobowości</li>
-                <li>• Przewlekły stres</li>
-                <li>• Niska samoocena i brak pewności siebie</li>
+      <section id="areas">
+        <div class="section-inner reveal">
+          <p class="section-label">Obszary</p>
+          <h2 class="section-title">Obszary i problemy, z którymi pracuję</h2>
+          <div class="split-list">
+            <article class="topic">
+              <h3>Psychoterapia</h3>
+              <ul>
+                <li>Zaburzenia lękowe i napady paniki</li>
+                <li>Depresja i zaburzenia nastroju</li>
+                <li>Problemy w relacjach interpersonalnych</li>
+                <li>Zaburzenia odżywiania</li>
+                <li>Zaburzenia osobowości</li>
+                <li>Przewlekły stres</li>
+                <li>Niska samoocena i brak pewności siebie</li>
               </ul>
             </article>
-
-            <article class="rounded-lg bg-gradient-to-br from-teal-50 to-teal-100 p-8">
-              <h3 class="mb-6 text-center text-2xl font-semibold text-teal-700">Psychodietetyka</h3>
-              <div class="group relative mb-6 h-64 w-full cursor-pointer overflow-hidden rounded-lg bg-gray-200">
-                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-teal-200 to-teal-300 transition-opacity duration-300 group-hover:opacity-0">
-                  <div class="text-center">
-                    <div class="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-teal-400 text-white">PD</div>
-                    <p class="text-lg font-semibold text-teal-800">Zdrowe odżywianie</p>
-                  </div>
-                </div>
-                <div class="absolute inset-0 flex items-center justify-center bg-white p-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <div>
-                    <h4 class="mb-3 text-lg font-semibold text-teal-700">Psychodietetyka</h4>
-                    <p class="text-sm leading-relaxed text-gray-700">Holistyczne podejście łączące psychologię z dietetyką, pomagające w budowaniu zdrowej relacji z jedzeniem i własnym ciałem.</p>
-                  </div>
-                </div>
-              </div>
-              <ul class="space-y-3 text-gray-700">
-                <li>• Zaburzenia odżywiania (anoreksja, bulimia, BED)</li>
-                <li>• Kompulsywne objadanie się</li>
-                <li>• Problemy z wagą i obrazem ciała</li>
-                <li>• Emocjonalne jedzenie</li>
-                <li>• Budowanie zdrowych nawyków żywieniowych</li>
+            <article class="topic">
+              <h3>Psychodietetyka</h3>
+              <ul>
+                <li>Zaburzenia odżywiania (anoreksja, bulimia, BED)</li>
+                <li>Kompulsywne objadanie się</li>
+                <li>Problemy z wagą i obrazem ciała</li>
+                <li>Emocjonalne jedzenie</li>
+                <li>Budowanie zdrowych nawyków żywieniowych</li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="services" class="bg-gray-50 py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-12 text-center">
-            <h2 class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">RODZAJE USŁUG</h2>
-            <div class="mx-auto h-1 w-24 bg-gradient-to-r from-fuchsia-600 to-teal-600"></div>
-            <p class="mt-6 text-lg text-gray-600">Oferuję profesjonalne wsparcie dostosowane do Twoich potrzeb</p>
-          </div>
-
-          <div class="grid gap-8 md:grid-cols-3">
-            <article class="rounded-lg bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-              <h3 class="mb-6 text-center text-xl font-semibold text-gray-800">Konsultacja psychologiczna</h3>
-              <ul class="space-y-3 text-gray-600">
-                <li>• Poprzedza rozpoczęcie pracy terapeutycznej</li>
-                <li>• Sesja trwa 50 - 60 minut</li>
-                <li>• Pozwala zapoznać się z problemem i indywidualnie dopasować plan dalszej pracy</li>
-                <li>• Może stanowić niezależną formę wsparcia (bez podejmowania długoterminowej psychoterapii)</li>
+      <section id="services" class="band">
+        <div class="section-inner reveal">
+          <p class="section-label">Usługi</p>
+          <h2 class="section-title">Rodzaje usług</h2>
+          <p class="section-intro">Oferuję profesjonalne wsparcie dostosowane do Twoich potrzeb</p>
+          <div class="services">
+            <article class="service">
+              <h3>Konsultacja psychologiczna</h3>
+              <ul>
+                <li>Poprzedza rozpoczęcie pracy terapeutycznej</li>
+                <li>Sesja trwa 50 - 60 minut</li>
+                <li>Pozwala zapoznać się z problemem i indywidualnie dopasować plan dalszej pracy</li>
+                <li>Może stanowić niezależną formę wsparcia (bez podejmowania długoterminowej psychoterapii)</li>
               </ul>
             </article>
-
-            <article class="rounded-lg bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-              <h3 class="mb-6 text-center text-xl font-semibold text-gray-800">Psychoterapia indywidualna</h3>
-              <ul class="space-y-3 text-gray-600">
-                <li>• Regularne spotkania</li>
-                <li>• Sesja trwa 50 minut</li>
-                <li>• Prowadzona w nurcie poznawczo-behawioralnym</li>
+            <article class="service">
+              <h3>Psychoterapia indywidualna</h3>
+              <ul>
+                <li>Regularne spotkania</li>
+                <li>Sesja trwa 50 minut</li>
+                <li>Prowadzona w nurcie poznawczo-behawioralnym</li>
               </ul>
             </article>
-
-            <article class="rounded-lg bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-              <h3 class="mb-6 text-center text-xl font-semibold text-gray-800">Konsultacja psychodietetyczna</h3>
-              <ul class="space-y-3 text-gray-600">
-                <li>• Analiza nawyków żywieniowych</li>
-                <li>• Praca nad psychologicznymi aspektami odżywiania</li>
-                <li>• Wykorzystanie narzędzi CBT</li>
-                <li>• Praca oparta o indywidualne cele, warunki oraz zasoby klienta</li>
-                <li>• Edukacja żywieniowa</li>
-                <li>• Sesja trwa 50 minut</li>
+            <article class="service">
+              <h3>Konsultacja psychodietetyczna</h3>
+              <ul>
+                <li>Analiza nawyków żywieniowych</li>
+                <li>Praca nad psychologicznymi aspektami odżywiania</li>
+                <li>Wykorzystanie narzędzi CBT</li>
+                <li>Praca oparta o indywidualne cele, warunki oraz zasoby klienta</li>
+                <li>Edukacja żywieniowa</li>
+                <li>Sesja trwa 50 minut</li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="bg-gradient-to-br from-gray-50 to-white py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-12 text-center">
-            <h2 class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">KONTAKT</h2>
-            <div class="mx-auto mb-4 h-1 w-24 bg-gradient-to-r from-fuchsia-600 to-teal-600"></div>
-            <p class="mx-auto max-w-2xl text-lg text-gray-600">W celu umówienia konsultacji zapraszam do kontaktu emailowego</p>
-          </div>
-
-          <div class="mx-auto max-w-6xl">
-            <div class="mb-8 grid gap-8 md:grid-cols-2">
-              <article class="rounded-2xl border border-gray-100 bg-white p-8 shadow-xl">
-                <div class="mb-6 text-center">
-                  <h3 class="mb-2 text-2xl font-bold text-gray-800">Opinie pacjentów</h3>
-                  <p class="text-gray-600">Zobacz co mówią moi pacjenci na ZnanyLekarz</p>
-                </div>
-                <div class="flex justify-center" id="zl-widget-container">
-                  <a id="zl-url" class="zl-url" href="https://www.znanylekarz.pl/marta-kowalska-3/psycholog-psychoterapeuta/wroclaw" rel="nofollow" data-zlw-doctor="marta-kowalska-3" data-zlw-type="big" data-zlw-opinion="true" data-zlw-hide-branding="true">Marta Kowalska - ZnanyLekarz.pl</a>
-                </div>
-              </article>
-
-              <article class="rounded-2xl border border-gray-100 bg-white p-8 shadow-xl">
-                <div class="text-center">
-                  <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-teal-600 shadow-lg">
-                    <svg class="h-10 w-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
-                  </div>
-                  <h3 class="mb-4 text-2xl font-bold text-gray-800">Napisz do mnie</h3>
-                  <p class="mb-6 text-gray-600">Najszybszy sposób na kontakt to bezpośredni email. Odpowiem tak szybko, jak to możliwe.</p>
-                  <div class="mb-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="mailto:marta.pazdziur@gmail.com" class="inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-fuchsia-600 to-teal-600 px-8 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:from-fuchsia-700 hover:to-teal-700 hover:shadow-xl">
-                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
-                      <span id="emailText">marta.pazdziur@gmail.com</span>
-                    </a>
-                    <button id="copyEmailButton" class="inline-flex items-center gap-2 rounded-xl border-2 border-gray-300 bg-white px-6 py-4 font-semibold text-gray-700 transition-all duration-300 hover:scale-105 hover:border-fuchsia-600 hover:text-fuchsia-600">Kopiuj email</button>
-                  </div>
-                </div>
-              </article>
+      <section id="contact">
+        <div class="section-inner contact-wrap reveal">
+          <div>
+            <p class="section-label">Kontakt</p>
+            <h2 class="section-title">Kontakt</h2>
+            <p class="section-intro">W celu umówienia konsultacji zapraszam do kontaktu emailowego</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:marta.pazdziur@gmail.com">marta.pazdziur@gmail.com</a>
+              <button class="btn btn-secondary" id="copyEmailButton" type="button">Kopiuj email</button>
             </div>
-
-            <div class="mt-8 text-center">
-              <article class="rounded-xl border border-gray-100 bg-white p-6 shadow-lg">
-                <h4 class="mb-3 text-lg font-semibold text-gray-800">Pierwszy krok do zmiany</h4>
-                <p class="mb-4 text-gray-600">Moim celem jako terapeuty jest sprawić, by pacjent przestał mnie potrzebować. Chcę wyposażyć Cię w narzędzia, które pozwolą Ci samodzielnie radzić sobie z trudnościami nawet po zakończeniu terapii.</p>
-              </article>
-            </div>
+            <p class="quote">
+              Moim celem jako terapeuty jest sprawić, by pacjent przestał mnie potrzebować. Chcę wyposażyć Cię w
+              narzędzia, które pozwolą Ci samodzielnie radzić sobie z trudnościami nawet po zakończeniu terapii.
+            </p>
           </div>
+          <aside class="contact-panel" id="zl-widget-container">
+            <p class="section-label">Opinie</p>
+            <h3 class="section-title" style="font-size: 1.5rem">Opinie pacjentów</h3>
+            <p style="margin-bottom: 1rem">Zobacz co mówią moi pacjenci na ZnanyLekarz</p>
+            <a
+              id="zl-url"
+              class="zl-url"
+              href="https://www.znanylekarz.pl/marta-kowalska-3/psycholog-psychoterapeuta/wroclaw"
+              rel="nofollow"
+              data-zlw-doctor="marta-kowalska-3"
+              data-zlw-type="big"
+              data-zlw-opinion="true"
+              data-zlw-hide-branding="true"
+              >Marta Kowalska - ZnanyLekarz.pl</a
+            >
+          </aside>
         </div>
       </section>
     </main>
 
-    <footer class="bg-gray-800 py-8 text-white">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:px-6 md:flex-row lg:px-8">
-        <div class="text-center md:text-left">
-          <p class="text-sm text-gray-400">© 2026 Marta Paździur - Psychoterapia i Psychodietetyka. Wszystkie prawa zastrzeżone.</p>
-          <a href="/privacy.html" class="mt-2 inline-block text-sm text-gray-400 underline transition-colors hover:text-white">Polityka Prywatności (RODO)</a>
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true">
+            <img src="/images/logo.jpg" alt="" width="48" height="48" />
+          </span>
+          <div>
+            <div>© 2026 Marta Paździur - Psychoterapia i Psychodietetyka. Wszystkie prawa zastrzeżone.</div>
+            <a href="/privacy.html">Polityka Prywatności (RODO)</a>
+          </div>
         </div>
-        <a href="https://www.instagram.com/pokoj_z_jedzeniem" target="_blank" rel="noopener noreferrer" class="text-gray-400 transition-colors hover:text-white" aria-label="Instagram">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1"></circle></svg>
-        </a>
+        <a href="https://www.instagram.com/pokoj_z_jedzeniem" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </footer>
 
     <script>
       const menuToggle = document.getElementById("menuToggle");
-      const mobileMenu = document.getElementById("mobileMenu");
-      const menuIcon = document.getElementById("menuIcon");
-      const closeIcon = document.getElementById("closeIcon");
-      const smallLogoButton = document.getElementById("smallLogoButton");
-      const hero = document.getElementById("hero");
+      const mobileNav = document.getElementById("mobileNav");
       const copyEmailButton = document.getElementById("copyEmailButton");
-      const emailText = document.getElementById("emailText");
 
       menuToggle.addEventListener("click", () => {
-        const isOpen = !mobileMenu.classList.contains("hidden");
-        mobileMenu.classList.toggle("hidden");
-        menuIcon.classList.toggle("hidden");
-        closeIcon.classList.toggle("hidden");
-        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        const open = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
       });
 
-      mobileMenu.querySelectorAll("a").forEach((link) => {
+      mobileNav.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-          menuIcon.classList.remove("hidden");
-          closeIcon.classList.add("hidden");
+          mobileNav.classList.remove("open");
           menuToggle.setAttribute("aria-expanded", "false");
         });
       });
 
-      smallLogoButton.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      const heroObserver = new IntersectionObserver((entries) => {
-        const topVisible = entries[0].isIntersecting;
-        if (topVisible) {
-          smallLogoButton.classList.add("opacity-0", "pointer-events-none");
-          smallLogoButton.classList.remove("opacity-100");
-        } else {
-          smallLogoButton.classList.remove("opacity-0", "pointer-events-none");
-          smallLogoButton.classList.add("opacity-100");
-        }
-      });
-
-      heroObserver.observe(hero);
-
       copyEmailButton.addEventListener("click", async () => {
-        const email = emailText.textContent.trim();
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText("marta.pazdziur@gmail.com");
         copyEmailButton.textContent = "Skopiowano";
-        copyEmailButton.classList.add("border-green-600", "text-green-600");
         setTimeout(() => {
           copyEmailButton.textContent = "Kopiuj email";
-          copyEmailButton.classList.remove("border-green-600", "text-green-600");
         }, 2000);
       });
 
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
       (function loadWidget() {
-        if (document.getElementById("zl-widget-s")) {
-          return;
-        }
+        if (document.getElementById("zl-widget-s")) return;
         const script = document.createElement("script");
         script.id = "zl-widget-s";
         script.src = "https://platform.docplanner.com/js/widget.js";

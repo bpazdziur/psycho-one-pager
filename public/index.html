@@ -8,8 +8,8 @@
     <meta name="author" content="Marta Paździur" />
     <meta name="robots" content="index, follow" />
     <meta name="description" content="Marta Paździur — psychoterapia poznawczo-behawioralna (CBT) i psychodietetyka online. Wsparcie przy lęku, depresji i zaburzeniach odżywiania. Konsultacje online dla pacjentów z całej Polski." />
-    <meta name="keywords" content="psychoterapia online, psychodietetyka, terapia CBT, zaburzenia odżywiania, psycholog online, dietetyk, Marta Paździur, terapia poznawczo-behawioralna, lęki, depresja, konsultacje psychologiczne" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marta Paździur" />
     <meta property="og:url" content="https://psychoterapia.pazdziur.pl/" />
     <meta property="og:title" content="Marta Paździur — Psychoterapia i Psychodietetyka Online" />
     <meta property="og:description" content="Marta Paździur — psychoterapia CBT i psychodietetyka online. Pomoc przy lęku, depresji i zaburzeniach odżywiania." />
@@ -557,22 +557,61 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Psychologist",
-        "name": "Marta Paździur",
-        "alternateName": ["Marta Pazdziur", "Psychoterapia Paździur", "Psychoterapia Pazdziur"],
-        "description": "Psychoterapeuta poznawczo-behawioralny i psychodietetyk",
-        "url": "https://psychoterapia.pazdziur.pl",
-        "email": "marta.pazdziur@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "PL"
-        },
-        "areaServed": "PL",
-        "availableLanguage": "pl",
-        "medicalSpecialty": ["Psychotherapy", "Psychology", "Dietetics"],
-        "sameAs": [
-          "https://www.instagram.com/pokoj_z_jedzeniem",
-          "https://www.facebook.com/p/Gabinet-Psychologiczny-Marta-Kowalska-100063481955374/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://psychoterapia.pazdziur.pl/#marta-pazdziur",
+            "name": "Marta Paździur",
+            "givenName": "Marta",
+            "familyName": "Paździur",
+            "alternateName": "Marta Pazdziur",
+            "jobTitle": [
+              "Psycholog",
+              "Psychodietetyk",
+              "Psychoterapeuta poznawczo-behawioralny w trakcie certyfikacji"
+            ],
+            "description": "Magister psychologii, psychodietetyk oraz psychoterapeuta poznawczo-behawioralny w trakcie certyfikacji.",
+            "url": "https://psychoterapia.pazdziur.pl/",
+            "image": "https://psychoterapia.pazdziur.pl/images/profile_picture.JPEG",
+            "email": "marta.pazdziur@gmail.com",
+            "sameAs": [
+              "https://www.instagram.com/pokoj_z_jedzeniem",
+              "https://www.facebook.com/p/Gabinet-Psychologiczny-Marta-Kowalska-100063481955374/",
+              "https://www.znanylekarz.pl/marta-kowalska-3/psycholog-psychoterapeuta/wroclaw"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://psychoterapia.pazdziur.pl/#website",
+            "url": "https://psychoterapia.pazdziur.pl/",
+            "name": "Marta Paździur",
+            "alternateName": [
+              "Psychoterapia Paździur",
+              "Psychoterapia Pazdziur"
+            ],
+            "inLanguage": "pl",
+            "publisher": {
+              "@id": "https://psychoterapia.pazdziur.pl/#marta-pazdziur"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://psychoterapia.pazdziur.pl/#service",
+            "name": "Psychoterapia i psychodietetyka online",
+            "serviceType": [
+              "Konsultacja psychologiczna",
+              "Psychoterapia indywidualna",
+              "Konsultacja psychodietetyczna"
+            ],
+            "provider": {
+              "@id": "https://psychoterapia.pazdziur.pl/#marta-pazdziur"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Polska"
+            },
+            "url": "https://psychoterapia.pazdziur.pl/"
+          }
         ]
       }
     </script>
